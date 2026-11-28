@@ -23,11 +23,16 @@ Because a task is exactly one PR, "done" is unambiguous: once the change is in
 the trunk, the task is finished. Any later change is a *new* task, never a
 reopening.
 
-Several small tasks of one epic in one repository may share a **batch PR**:
-up to 8 of them (4 by default) on one branch, each still its own commit and
-its own `Closes` line. The batch PR is rebase-merged, not squashed, so each
-task keeps its own commit and changelog entry on the trunk and still closes
-when the PR merges. A single-task PR is squash-merged as before. The
+The tasks of one epic in one repository may share a **batch PR**: 2 to 20 of
+them on one branch, each still its own commit and its own `Closes` line. A
+batch is the unit of release. A **release group** is the set of tasks of one
+epic that go out in one PR, and a PR that holds any member of a release group
+holds every member, so release groups decide what must batch; a batch may also
+carry other runnable tasks of the epic along. The 20 is a high safety ceiling
+that refuses a runaway list, not a sizing guideline. The batch PR is
+rebase-merged, not squashed, so each task keeps its own commit and changelog
+entry on the trunk and still closes when the PR merges. A single-task PR is
+squash-merged as before. The
 [worktree convention](https://github.com/vergil-project/vergil-tooling/blob/develop/docs/specs/worktree-convention.md#batches)
 names a batch's worktree and branch.
 
