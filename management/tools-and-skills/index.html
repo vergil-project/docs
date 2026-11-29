@@ -1499,7 +1499,7 @@ irreversible, outward-facing steps.</p>
 </tr>
 <tr>
 <td>Filing intake, epics, tasks, links</td>
-<td>Write-gated ops: migration <code>--apply</code>, audit <code>--close</code></td>
+<td>Write-gated ops: migration <code>--apply</code></td>
 </tr>
 <tr>
 <td>Implementing a dependency-update fix task</td>
@@ -1598,10 +1598,12 @@ out.</p>
 <h3 id="reporting-enforcement">Reporting &amp; enforcement<a class="headerlink" href="#reporting-enforcement" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>vrg-roadmap</code> (the open-epic roadmap)</li>
-<li><code>vrg-epic-audit</code> (drift and invariant violations — read-only, with a gated
-  <code>--close</code>; under <code>--close</code>, run daily by the scheduled sweep, it also runs the
-  <strong>orphan pass</strong> that attaches every unparented issue to its home's intake
-  epic, except one an outsider opened, which it reports. With
+<li><code>vrg-epic-audit</code> (drift and invariant violations — read-only, except that
+  <code>--close</code> is admitted only as the verified automation identity (the
+  scheduled sweep) or a human outside GitHub Actions; under <code>--close</code>, run
+  daily by the scheduled sweep, it also runs the <strong>orphan pass</strong> that attaches
+  every unparented issue to its home's intake epic, except one an outsider
+  opened, which it reports. With
   <code>--untrusted --since &lt;time&gt;</code> it is instead the read-only <strong>outsider
   report</strong>: what accounts outside the
   <a href="../epics-and-tasks/#trusted-content">trusted roles</a> did in each Vergil org

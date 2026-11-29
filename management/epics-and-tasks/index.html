@@ -1727,8 +1727,9 @@ section, and the order in which to publish it in vergil-actions'
 section.</p>
 <h2 id="compliance-invariants">Compliance invariants<a class="headerlink" href="#compliance-invariants" title="Permanent link">&para;</a></h2>
 <p>These guarantees are enforced, not just documented. <code>vrg-epic-audit</code> is a
-read-only sweep (with a human-gated <code>--close</code>) that flags drift and invariant
-violations:</p>
+read-only sweep that flags drift and invariant violations. Its <code>--close</code> runs
+only as the verified automation identity (as the scheduled sweep does) or as a
+human outside GitHub Actions:</p>
 <ul>
 <li><strong>Epics live in <code>.github</code>.</strong> Every repository's epics belong in the org's
   <code>.github</code>; an epic that has leaked out is flagged.</li>
