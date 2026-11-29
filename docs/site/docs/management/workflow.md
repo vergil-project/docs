@@ -190,9 +190,10 @@ own, and `epic-implement` refuses both epics:
    one: which tasks to batch together per repository, which to run alone,
    which to leave for later, and the order, oldest first unless there is a
    reason to differ. Ad-hoc tasks are filed one at a time and rarely say what
-   they depend on, so the strategy judges overlap explicitly — tasks that
-   touch the same files run one after another, since a batch is only for
-   tasks that must ship together — and names which tasks run at the same time.
+   they depend on, so the strategy judges overlap explicitly: tasks that touch
+   the same files are batched or run one after another, the later one in a
+   later pass once the earlier has merged. A release group decides what must
+   batch, not what may, and the strategy names which tasks run at the same time.
 3. **One confirmation.** The human confirms the whole strategy once.
 4. **Dispatch and gate.** It dispatches the tasks under the same gates, ruling
    relay and batching rules as a development epic, brings everything that
