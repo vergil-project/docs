@@ -276,8 +276,9 @@ section.
 ## Compliance invariants
 
 These guarantees are enforced, not just documented. `vrg-epic-audit` is a
-read-only sweep (with a human-gated `--close`) that flags drift and invariant
-violations:
+read-only sweep that flags drift and invariant violations. Its `--close` runs
+only as the verified automation identity (as the scheduled sweep does) or as a
+human outside GitHub Actions:
 
 - **Epics live in `.github`.** Every repository's epics belong in the org's
   `.github`; an epic that has leaked out is flagged.

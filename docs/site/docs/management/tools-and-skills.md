@@ -28,7 +28,7 @@ irreversible, outward-facing steps.
 | Authoring specs and plans; implementing tasks | Submitting the pull request (`vrg-submit-pr`), which turns GitHub auto-merge on |
 | Commits and PR preparation / hand-off | Reviewing the change before submitting it: the submit is the decision to **merge** |
 | Read-only audits and dry-runs | Settling `develop` once the PRs merge (`vrg-finalize-pr`, which the submit always runs) |
-| Filing intake, epics, tasks, links | Write-gated ops: migration `--apply`, audit `--close` |
+| Filing intake, epics, tasks, links | Write-gated ops: migration `--apply` |
 | Implementing a dependency-update fix task | Releases (`vrg-release`) and dependency updates (`vrg-update-deps`) |
 | Requesting a review decision, drafting the human's reply and reading it (`vrg-ruling`) | Replying to a review-decision request, as themselves (`vrg-ruling-reply`) |
 
@@ -119,10 +119,12 @@ out.
 ### Reporting & enforcement
 
 - `vrg-roadmap` (the open-epic roadmap)
-- `vrg-epic-audit` (drift and invariant violations — read-only, with a gated
-  `--close`; under `--close`, run daily by the scheduled sweep, it also runs the
-  **orphan pass** that attaches every unparented issue to its home's intake
-  epic, except one an outsider opened, which it reports. With
+- `vrg-epic-audit` (drift and invariant violations — read-only, except that
+  `--close` is admitted only as the verified automation identity (the
+  scheduled sweep) or a human outside GitHub Actions; under `--close`, run
+  daily by the scheduled sweep, it also runs the **orphan pass** that attaches
+  every unparented issue to its home's intake epic, except one an outsider
+  opened, which it reports. With
   `--untrusted --since <time>` it is instead the read-only **outsider
   report**: what accounts outside the
   [trusted roles](epics-and-tasks.md#trusted-content) did in each Vergil org
