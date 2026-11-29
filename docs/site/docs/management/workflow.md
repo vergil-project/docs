@@ -141,12 +141,16 @@ is in vergil-tooling's
 [Merge Review](https://vergil-project.github.io/vergil-tooling/latest/guides/merge-review/)
 guide.
 
-Given a list of small issues of one epic in one repository, `issue-implement`
+Given a list of issues of one epic in one repository, `issue-implement`
 implements them as one **batch**: one branch, one commit per issue, each
 issue validated and merge-reviewed on its own, and one hand-off that becomes
-one PR with a `Closes` line per issue. `epic-implement` may batch
-independent small ready tasks the same way. What may be batched, and how a
-batch is stopped or resumed, is in the plugin's
+one PR with a `Closes` line per issue. A batch is the unit of release, and
+its size is 2 to 20 issues, a high safety ceiling rather than a sizing
+guideline. `epic-implement` batches the same way: a release group (the tasks
+of one epic that go out in one PR) must batch together, since a PR holding
+any member of a group holds every member, and other runnable tasks may ride
+along. What may be batched, and how a batch is stopped or resumed, is in the
+plugin's
 [`issue-implement`](https://vergil-project.github.io/vergil-claude-plugin/latest/skills/#issue-implement)
 reference and the skill's
 [Batch mode](https://github.com/vergil-project/vergil-claude-plugin/blob/develop/skills/issue-implement/SKILL.md#batch-mode--a-list-of-issues)
@@ -186,9 +190,10 @@ own, and `epic-implement` refuses both epics:
    one: which tasks to batch together per repository, which to run alone,
    which to leave for later, and the order, oldest first unless there is a
    reason to differ. Ad-hoc tasks are filed one at a time and rarely say what
-   they depend on, so the strategy judges overlap explicitly — tasks that
-   touch the same files are batched or run one after another — and names
-   which tasks run at the same time.
+   they depend on, so the strategy judges overlap explicitly: tasks that touch
+   the same files are batched or run one after another, the later one in a
+   later pass once the earlier has merged, and the strategy names which tasks
+   run at the same time.
 3. **One confirmation.** The human confirms the whole strategy once.
 4. **Dispatch and gate.** It dispatches the tasks under the same gates, ruling
    relay and batching rules as a development epic, brings everything that

@@ -271,7 +271,8 @@ reports the rest as metadata.
   as needed between `epic-create` and `epic-retrospective`. On the development
   path it resumes an epic from its issue and plan, dispatches every runnable
   task to `issue-implement`, `issue-validate` or `issue-deploy` (in parallel
-  sub-agents where that helps, batching small independent code tasks), brings
+  sub-agents where that helps, batching each release group into one PR and
+  letting other runnable code tasks ride along), brings
   everything that needs the human to one gate, and stops. Its **`adhoc`** mode
   works the ad-hoc tasks instead: org-wide with `/vergil:epic-implement adhoc`,
   or for one repository with `adhoc --repo <owner>/<repo>` or that
