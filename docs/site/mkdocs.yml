@@ -47,15 +47,6 @@ markdown_extensions:
 
 nav:
   - Home: index.md
-  - Management:
-      - management/index.md
-      - Epics & tasks: management/epics-and-tasks.md
-      - Intake, planning & deferred: management/intake.md
-      - Workflow: management/workflow.md
-      - Tools & skills: management/tools-and-skills.md
-      - Hoshin kanri: management/hoshin-kanri.md
-      - Roadmap: roadmap.md
-      - Activity: activity/index.md
   - Logbook:
       - logbook/index.md
       - Hoshin: logbook/hoshin.md
@@ -65,7 +56,19 @@ nav:
       - Monthly: logbook/monthly/index.md
       - Quarterly: logbook/quarterly/index.md
       - Yearly: logbook/yearly/index.md
-  - Supported languages: languages.md
-  - Continuous integration: ci.md
-  - Package repository: packages.md
-  - Getting Started: getting-started.md
+  - Management:
+      - management/index.md
+      - Epics & tasks: management/epics-and-tasks.md
+      - Intake, planning & deferred: management/intake.md
+      - Workflow: management/workflow.md
+      - Tools & skills: management/tools-and-skills.md
+      - Hoshin kanri: management/hoshin-kanri.md
+      - Navigation standard: management/navigation-standard.md
+      - Roadmap: roadmap.md
+      - Activity: activity/index.md
+  - Platform:
+      - platform/index.md
+      - Supported languages: platform/languages.md
+      - Continuous integration: platform/ci.md
+      - Package repository: platform/packages.md
+  - Getting started: getting-started.md

@@ -270,7 +270,7 @@ their raw content reads. Two checks keep watch, and the daily
 (`vrg-epic-audit --untrusted`), which lists what accounts outside the roles
 did in each Vergil org, and the nightly **trusted-authors check**, which
 checks each org's published copy of the configuration (see
-[Nightly governance](../ci.md#nightly-governance-opsyml)).
+[Nightly governance](../platform/ci.md#nightly-governance-opsyml)).
 
 The roles are configured once, on the human's host, and published to each org
 for its GitHub Actions jobs. The configuration is described in vergil-tooling's
