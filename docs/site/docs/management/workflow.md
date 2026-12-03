@@ -160,6 +160,19 @@ Merge review is not paad: `issue-implement` runs no paad review of its own,
 so it works the same in a Lima or a cloud session; paad's review rounds
 belong to design review in `epic-create`.
 
+## Refreshing a stale epic
+
+An epic that is planned but left unbuilt can go stale, and its spec and plan
+then need refreshing. The human runs **`epic-rebase`** on it. The run lists
+what has changed since the epic's baseline and ends in one of two outcomes:
+a quick exit, with one `Rebase check` comment when nothing matters, or a
+**rebase task**. The rebase task is the tracking issue for design review
+rounds, in which the spec and plan are edited in place. The human approves
+the design, and the task changes are applied through a docs PR that closes
+the rebase task. The
+[`epic-rebase` reference](https://github.com/vergil-project/vergil-claude-plugin/blob/develop/docs/site/docs/skills/index.md#epic-rebase)
+has the details.
+
 ## Working the ad-hoc tasks
 
 Not every ready task belongs to a planned epic: a one-off routed out of a
