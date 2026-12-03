@@ -93,6 +93,13 @@ hands off, and a human takes it across the line.
 - `vrg-queue hoshin` (the same read-only view of the open tasks under the
   org's hoshin epic; `--repo` narrows it to one repository's tasks. Like
   `adhoc`, it is shown only when named)
+- `vrg-queue operations` (the read-only view of the open items under each
+  configured org's operations epic, failing ones first, with the flags a human
+  must look at; `--repo` narrows it to one owner. Exit 0 means nothing is
+  flagged, 2 that flags are present, and 1 that an org or item was not read.
+  Like `adhoc`, it is shown only when named, never by a bare `vrg-queue`, and
+  its `--json` is printed even on exit 1. See the
+  [operations review](operations-review.md))
 - `vrg-security-record` (record a security finding as a private draft advisory
   in `<org>/.github`, paired with a neutral `security`-labelled intake issue;
   `create`, `list`, `show`, `retarget` (move an advisory's tracking to the
@@ -254,8 +261,8 @@ reports the rest as metadata.
   [paad review rounds: what a session needs](https://github.com/vergil-project/vergil-claude-plugin/blob/develop/docs/site/docs/skills/index.md#paad-review-rounds-what-a-session-needs)).
 - **`intake-capture`** — the lossless net: file an [intake](intake.md) item with
   near-zero friction.
-- **`epic-review`** — the periodic pass over one queue, in small batches,
-  with a mode per queue:
+- **`epic-review`** — the periodic pass over one queue, or over an operations
+  epic, in small batches, with a mode for each:
   - **`epic-review intake`** works the intake queue oldest first and routes
     each item out of it: drop, defer, one-off, split, or planning, or leaves
     it for now. An item routed to planning is always sized as it moves.
@@ -269,6 +276,11 @@ reports the rest as metadata.
     conditions against their real sources and recommends keep, refresh,
     revive, or drop; an unsized item revived to planning is sized as it
     moves.
+  - **`epic-review operations`** is the [operations review](operations-review.md):
+    the daily look at the open items under each org's operations epic. It shows
+    them as one sorted table, triages each failing item, and applies the
+    human's decisions after a single confirmation. It decides what happens next
+    but does no work itself. `--repo <owner>/<repo>` narrows it to one org.
 - **`epic-implement`** — the driver above the `issue-*` skills, run as often
   as needed between `epic-create` and `epic-retrospective`. On the development
   path it resumes an epic from its issue and plan, dispatches every runnable
@@ -319,7 +331,9 @@ reports the rest as metadata.
   the daily review and any boundary reviews; `end` or `end <level>` is
   optional. The daily review also shows two trust checks, in the terminal
   only: the outsider report (`vrg-epic-audit --untrusted`) and the result of
-  the nightly trusted-authors check. Each run files the follow-ups the human decides on and hands off
+  the nightly trusted-authors check. It reports the open operations queue, from
+  the `vrg-queue operations` view, and ends by pointing to
+  `epic-review operations`, which triages it. Each run files the follow-ups the human decides on and hands off
   one docs PR of dated entries, after a security screen and the human's
   approval of the full text. Its `Logbook:` task lives under the org's
   hoshin epic, and it skips `merge-review` on purpose, so its handoff
