@@ -188,7 +188,7 @@ three jobs in every repo, and a fourth in the org's own `.github` repository:
   [vrg-branch-sweep reference](https://vergil-project.github.io/vergil-tooling/latest/reference/dev/branch-sweep/).
 - **Trusted-authors check** (`.github` only). `vrg-trusted-authors check`
   reads back the org's published copy of the
-  [trusted-authors configuration](management/epics-and-tasks.md#trusted-content),
+  [trusted-authors configuration](../management/epics-and-tasks.md#trusted-content),
   the Actions variables its jobs judge content against, and fails the run
   when one is missing, invalid, not visible to every repo, or shadowed by a
   repository-level copy. The
@@ -223,7 +223,7 @@ and vergil-actions'
 ### Failures go to the operations queue
 
 The **branch sweep** and the **upstream refresh** report their failures to the
-org's [operations queue](management/epics-and-tasks.md#standing-epics): a
+org's [operations queue](../management/epics-and-tasks.md#standing-epics): a
 failure opens one ops issue for that job in the repository it ran in, under
 the org's `Epic (operations): <org>`, or comments on the one already open, so
 a job failing night after night has one issue with a growing history. The
