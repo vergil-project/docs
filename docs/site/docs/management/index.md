@@ -72,6 +72,9 @@ edits `.github` itself) are linked like everything else.
   start and end of each day and at week, month, quarter and year boundaries,
   modelled on 方針管理 hōshin kanri and recorded in the
   [logbook](../logbook/index.md).
+- [Operations review](operations-review.md) — the daily review of the fleet's
+  operations queue: the failing and recovered ops issues that unattended jobs
+  file, triaged and decided in one confirmation.
 - **[Navigation standard](navigation-standard.md)** — the rules every Vergil
   docs site follows, so that each site's navigation reads the same way and
   every page is reachable from its home page.
