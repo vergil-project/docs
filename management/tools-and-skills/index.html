@@ -1754,6 +1754,15 @@ reports the rest as metadata.</p>
   which is how a queue is worked; given the hoshin epic, to <code>/vergil:hoshin</code>;
   and given a proxy epic, to its primary
   (<a href="https://github.com/vergil-project/vergil-claude-plugin/blob/develop/docs/site/docs/skills/index.md#epic-implement">epic-implement</a>).</li>
+<li><strong><code>epic-rebase</code></strong> — the human runs it when an epic's spec and plan have gone
+  stale. It lists what has changed since the epic's baseline. The outcome is
+  either a quick exit, one <code>Rebase check</code> comment when nothing matters, or a
+  <strong>rebase task</strong>: the spec and plan are edited in place, design review runs in
+  rounds with the rebase task as the tracking issue, the human approves the
+  design, and the task changes are applied through a docs PR that closes the
+  rebase task. It refuses the queue epics (intake, planning and deferred), ad-hoc
+  epics and proxy epics
+  (<a href="https://github.com/vergil-project/vergil-claude-plugin/blob/develop/docs/site/docs/skills/index.md#epic-rebase">epic-rebase</a>).</li>
 <li><strong><code>issue-implement</code></strong> — the agent implements a single issue end-to-end,
   validates it to green, runs <code>merge-review</code> and hands the PR off with the
   merge review's eligibility line in its notes, in a Lima or a cloud session

@@ -1698,6 +1698,11 @@ carries <strong>bookend</strong> tasks:</p>
   <code>file-tasks</code> stage. Otherwise follow-on work accrues as specific tasks during
   implementation, and its outcome is recorded in the retrospective.</li>
 </ul>
+<p>A stale epic may also gain a <strong>rebase task</strong>, a tracking task for a refresh of
+its spec and plan (see
+<a href="https://github.com/vergil-project/vergil-claude-plugin/blob/develop/docs/site/docs/skills/index.md#epic-rebase"><code>epic-rebase</code></a>).
+Its docs PR closes the rebase task. The rebase task is not one of the bookends,
+and it does not change the epic's closing gates.</p>
 <p>This rides the roll-up: because the epic cannot close until <em>all</em> its tasks
 close, the closing bookends <em>gate</em> completion. You cannot finish an epic without
 answering "now what?" and confirming the story is documented. Nothing is ever

@@ -670,6 +670,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#refreshing-a-stale-epic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Refreshing a stale epic
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#working-the-ad-hoc-tasks" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1260,6 +1271,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#refreshing-a-stale-epic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Refreshing a stale epic
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#working-the-ad-hoc-tasks" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1450,6 +1472,17 @@ section.</p>
 <p>Merge review is not paad: <code>issue-implement</code> runs no paad review of its own,
 so it works the same in a Lima or a cloud session; paad's review rounds
 belong to design review in <code>epic-create</code>.</p>
+<h2 id="refreshing-a-stale-epic">Refreshing a stale epic<a class="headerlink" href="#refreshing-a-stale-epic" title="Permanent link">&para;</a></h2>
+<p>An epic that is planned but left unbuilt can go stale, and its spec and plan
+then need refreshing. The human runs <strong><code>epic-rebase</code></strong> on it. The run lists
+what has changed since the epic's baseline and ends in one of two outcomes:
+a quick exit, with one <code>Rebase check</code> comment when nothing matters, or a
+<strong>rebase task</strong>. The rebase task is the tracking issue for design review
+rounds, in which the spec and plan are edited in place. The human approves
+the design, and the task changes are applied through a docs PR that closes
+the rebase task. The
+<a href="https://github.com/vergil-project/vergil-claude-plugin/blob/develop/docs/site/docs/skills/index.md#epic-rebase"><code>epic-rebase</code> reference</a>
+has the details.</p>
 <h2 id="working-the-ad-hoc-tasks">Working the ad-hoc tasks<a class="headerlink" href="#working-the-ad-hoc-tasks" title="Permanent link">&para;</a></h2>
 <p>Not every ready task belongs to a planned epic: a one-off routed out of a
 queue, or a design that collapsed to a single PR, is a task under its
