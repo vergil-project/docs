@@ -101,6 +101,9 @@ and whether to run another round of the stage. The rules are in the
 How the workflow uses PAAD, and every place it deviates from the PAAD authors'
 recommendations, is recorded in the
 [paad usage policy](https://github.com/vergil-project/vergil-claude-plugin/blob/develop/docs/paad-policy.md).
+How the workflow uses Superpowers, and every place it deviates from the
+Superpowers authors' defaults, is recorded in the
+[Superpowers policy](https://github.com/vergil-project/vergil-claude-plugin/blob/develop/docs/superpowers-policy.md).
 
 Every design-review round needs paad's unattended runner,
 `paad:paad-delegate`. Every box, the host, Lima VMs and cloud VMs alike,
