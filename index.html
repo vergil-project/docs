@@ -306,6 +306,25 @@
   
   
     <li class="md-tabs__item">
+      <a href="repositories/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Repositories
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="getting-started/" class="md-tabs__link">
         
   
@@ -464,10 +483,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#getting-started" class="md-nav__link">
+  <a href="#repositories" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Getting started
+        Repositories
       
     </span>
   </a>
@@ -475,10 +494,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#the-repositories" class="md-nav__link">
+  <a href="#getting-started" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The repositories
+        Getting started
       
     </span>
   </a>
@@ -1292,6 +1311,33 @@
   
   
     <li class="md-nav__item">
+      <a href="repositories/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repositories
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="getting-started/" class="md-nav__link">
         
   
@@ -1372,10 +1418,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#getting-started" class="md-nav__link">
+  <a href="#repositories" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Getting started
+        Repositories
       
     </span>
   </a>
@@ -1383,10 +1429,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#the-repositories" class="md-nav__link">
+  <a href="#getting-started" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The repositories
+        Getting started
       
     </span>
   </a>
@@ -1463,63 +1509,16 @@ tests and ships on.</p>
 <li><a href="platform/packages/">Package repository</a>: the signed apt and dnf
   repository that carries the released tools.</li>
 </ul>
-<h2 id="getting-started">Getting started<a class="headerlink" href="#getting-started" title="Permanent link">&para;</a></h2>
-<p>New here? Start with <strong><a href="getting-started/">Getting started</a></strong>.</p>
-<h2 id="the-repositories">The repositories<a class="headerlink" href="#the-repositories" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>Repo</th>
-<th>Delivers</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="https://github.com/vergil-project/vergil-tooling"><code>vergil-tooling</code></a></td>
-<td>the <code>vrg-*</code> Python CLIs, hooks, and the audit/reporting tools</td>
-</tr>
-<tr>
-<td><a href="https://github.com/vergil-project/vergil-claude-plugin"><code>vergil-claude-plugin</code></a></td>
-<td>Claude Code skills, hooks, agents, commands</td>
-</tr>
-<tr>
-<td><a href="https://github.com/vergil-project/vergil-actions"><code>vergil-actions</code></a></td>
-<td>reusable CI/CD workflows</td>
-</tr>
-<tr>
-<td><a href="https://github.com/vergil-project/vergil-containers"><code>vergil-containers</code></a></td>
-<td>dev / prod container images</td>
-</tr>
-<tr>
-<td><a href="https://github.com/vergil-project/vergil-vm"><code>vergil-vm</code></a></td>
-<td>isolated VM environments</td>
-</tr>
-<tr>
-<td><a href="https://github.com/vergil-project/vergil-python"><code>vergil-python</code></a></td>
-<td>the pinned CPython runtime, packaged as <code>.deb</code>/<code>.rpm</code> for the Python products</td>
-</tr>
-<tr>
-<td><a href="https://github.com/vergil-project/packages"><code>packages</code></a></td>
-<td>the signed apt/dnf <a href="platform/packages/">package repository</a> and <code>vergil-archive-keyring</code></td>
-</tr>
-<tr>
-<td><code>vergil-fixture-{python,rust}-{lib,app}</code></td>
-<td>four test fixtures with no users (<a href="https://github.com/vergil-project/vergil-fixture-python-lib"><code>python-lib</code></a>, <a href="https://github.com/vergil-project/vergil-fixture-python-app"><code>python-app</code></a>, <a href="https://github.com/vergil-project/vergil-fixture-rust-lib"><code>rust-lib</code></a>, <a href="https://github.com/vergil-project/vergil-fixture-rust-app"><code>rust-app</code></a>), driven through the full change → release → validate cycle by the <code>fixture-run</code> skill to validate released Vergil changes (<a href="https://github.com/vergil-project/.github/blob/develop/epics/1091-language-fixture-repos/spec.md">spec</a>)</td>
-</tr>
-<tr>
-<td><a href="https://github.com/vergil-project/.github"><code>.github</code></a></td>
-<td>epics + org metadata</td>
-</tr>
-<tr>
-<td><code>docs</code></td>
-<td>this site</td>
-</tr>
-</tbody>
-</table>
 <p>Ubuntu 24.04 is the shared base platform of the containers, agent VMs and CI
 runners. vergil-containers'
 <a href="https://vergil-project.github.io/vergil-containers/latest/operations/os-usage/">OS usage</a>
 table lists every place an OS is chosen and why.</p>
+<h2 id="repositories">Repositories<a class="headerlink" href="#repositories" title="Permanent link">&para;</a></h2>
+<p><strong><a href="repositories/">Repositories</a></strong> lists every repository of the org: the
+tools, containers, VM environments, fixtures and this site. Each repo with a
+docs site links to that site, and every other repo links to its GitHub page.</p>
+<h2 id="getting-started">Getting started<a class="headerlink" href="#getting-started" title="Permanent link">&para;</a></h2>
+<p>New here? Start with <strong><a href="getting-started/">Getting started</a></strong>.</p>
 <hr />
 <p><em>The Roadmap and Activity pages are generated from GitHub issue/epic data — do
 not edit them by hand.</em></p>
