@@ -57,29 +57,20 @@ tests and ships on.
 - [Package repository](platform/packages.md): the signed apt and dnf
   repository that carries the released tools.
 
-## Getting started
+## Repositories
 
-New here? Start with **[Getting started](getting-started.md)**.
-
-## The repositories
-
-| Repo | Delivers |
-| --- | --- |
-| [`vergil-tooling`](https://github.com/vergil-project/vergil-tooling) | the `vrg-*` Python CLIs, hooks, and the audit/reporting tools |
-| [`vergil-claude-plugin`](https://github.com/vergil-project/vergil-claude-plugin) | Claude Code skills, hooks, agents, commands |
-| [`vergil-actions`](https://github.com/vergil-project/vergil-actions) | reusable CI/CD workflows |
-| [`vergil-containers`](https://github.com/vergil-project/vergil-containers) | dev / prod container images |
-| [`vergil-vm`](https://github.com/vergil-project/vergil-vm) | isolated VM environments |
-| [`vergil-python`](https://github.com/vergil-project/vergil-python) | the pinned CPython runtime, packaged as `.deb`/`.rpm` for the Python products |
-| [`packages`](https://github.com/vergil-project/packages) | the signed apt/dnf [package repository](platform/packages.md) and `vergil-archive-keyring` |
-| `vergil-fixture-{python,rust}-{lib,app}` | four test fixtures with no users ([`python-lib`](https://github.com/vergil-project/vergil-fixture-python-lib), [`python-app`](https://github.com/vergil-project/vergil-fixture-python-app), [`rust-lib`](https://github.com/vergil-project/vergil-fixture-rust-lib), [`rust-app`](https://github.com/vergil-project/vergil-fixture-rust-app)), driven through the full change → release → validate cycle by the `fixture-run` skill to validate released Vergil changes ([spec](https://github.com/vergil-project/.github/blob/develop/epics/1091-language-fixture-repos/spec.md)) |
-| [`.github`](https://github.com/vergil-project/.github) | epics + org metadata |
-| `docs` | this site |
+**[Repositories](repositories.md)** lists every repository of the org: the
+tools, containers, VM environments, fixtures and this site. Each repo with a
+docs site links to that site, and every other repo links to its GitHub page.
 
 Ubuntu 24.04 is the shared base platform of the containers, agent VMs and CI
 runners. vergil-containers'
 [OS usage](https://vergil-project.github.io/vergil-containers/latest/operations/os-usage/)
 table lists every place an OS is chosen and why.
+
+## Getting started
+
+New here? Start with **[Getting started](getting-started.md)**.
 
 ---
 
