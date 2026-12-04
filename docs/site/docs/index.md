@@ -57,16 +57,16 @@ tests and ships on.
 - [Package repository](platform/packages.md): the signed apt and dnf
   repository that carries the released tools.
 
+Ubuntu 24.04 is the shared base platform of the containers, agent VMs and CI
+runners. vergil-containers'
+[OS usage](https://vergil-project.github.io/vergil-containers/latest/operations/os-usage/)
+table lists every place an OS is chosen and why.
+
 ## Repositories
 
 **[Repositories](repositories.md)** lists every repository of the org: the
 tools, containers, VM environments, fixtures and this site. Each repo with a
 docs site links to that site, and every other repo links to its GitHub page.
-
-Ubuntu 24.04 is the shared base platform of the containers, agent VMs and CI
-runners. vergil-containers'
-[OS usage](https://vergil-project.github.io/vergil-containers/latest/operations/os-usage/)
-table lists every place an OS is chosen and why.
 
 ## Getting started
 
