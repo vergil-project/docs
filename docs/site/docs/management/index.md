@@ -73,7 +73,7 @@ edits `.github` itself) are linked like everything else.
   modelled on 方針管理 hōshin kanri and recorded in the
   [logbook](../logbook/index.md).
 - [Operations review](operations-review.md) — the daily review of the fleet's
-  operations queue: the failing and recovered ops issues that unattended jobs
+  operations epics: the failing and recovered ops issues that unattended jobs
   file, triaged and decided in one confirmation.
 - **[Navigation standard](navigation-standard.md)** — the rules every Vergil
   docs site follows, so that each site's navigation reads the same way and

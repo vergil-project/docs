@@ -55,7 +55,11 @@ hands off, and a human takes it across the line.
   repository's standing epic by name rather than by number; `hoshin` is the
   org's hoshin epic in `<org>/.github`, for `/vergil:hoshin`'s logbook tasks)
 
-### Intake, planning & deferred
+### Queues and standing-epic views
+
+Intake, planning and deferred are the three queues; `vrg-queue adhoc`,
+`vrg-queue hoshin` and `vrg-queue operations` are read-only views of the work
+under the other standing epics, shown only when named.
 
 - `vrg-intake-create` (capture an intake item, linked under its home's intake
   epic as it is created — no category to choose)
@@ -331,8 +335,8 @@ reports the rest as metadata.
   the daily review and any boundary reviews; `end` or `end <level>` is
   optional. The daily review also shows two trust checks, in the terminal
   only: the outsider report (`vrg-epic-audit --untrusted`) and the result of
-  the nightly trusted-authors check. It reports the open operations queue, from
-  the `vrg-queue operations` view, and ends by pointing to
+  the nightly trusted-authors check. It reports the open ops issues under the
+  operations epics, from the `vrg-queue operations` view, and ends by pointing to
   `epic-review operations`, which triages it. Each run files the follow-ups the human decides on and hands off
   one docs PR of dated entries, after a security screen and the human's
   approval of the full text. Its `Logbook:` task lives under the org's

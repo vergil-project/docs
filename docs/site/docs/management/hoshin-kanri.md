@@ -64,7 +64,7 @@ System.
 - **Nichijō kanri (daily)** runs on every invocation. `start` is the 朝礼
   chōrei: what ran unattended since the last review, what failed and why, and
   what needs action today. It reads what failed and why from each org's
-  operations queue (the ops issues under `Epic (operations): <org>`; see
+  operations epic (its ops issues, under `Epic (operations): <org>`; see
   [Standing epics](epics-and-tasks.md#standing-epics)), with the Actions run
   history as the backstop for runs that never reported. The daily decision on
   each queued item is described in the [Operations review](operations-review.md).
