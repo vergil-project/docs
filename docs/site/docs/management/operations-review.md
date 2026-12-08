@@ -130,11 +130,12 @@ instruction. Every cause is written in the agent's own words.
 
 A security-related failure is one from a security scan, a dependency audit, a
 GitHub-configuration audit, or one that shows a leaked credential or a
-vulnerable dependency. Such a failure is handled by hoshin's security procedure.
-The review first finds or creates the private security record for it. The details stay in the conversation and
-in that record. Every public text names the failure only as "a security-related
-failure", with the record's neutral issue ref. It gives no cause, effect,
-impact, artefact, date or advisory ID.
+vulnerable dependency. Such a failure is handled by
+[hoshin's security procedure](hoshin-kanri.md#security-findings). The review
+first finds or creates the private security record for it. The details stay in
+the conversation and in that record. Every public text names the failure only
+as "a security-related failure", with the record's neutral issue ref. It gives
+no cause, effect, impact, artefact, date or advisory ID.
 
 ## Tallies
 
