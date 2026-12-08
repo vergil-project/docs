@@ -1596,11 +1596,12 @@
 
 
 <h1 id="operations-review">Operations review<a class="headerlink" href="#operations-review" title="Permanent link">&para;</a></h1>
-<p>The operations review is the daily look at the fleet's operations queue. The
-queue holds the open ops issues that unattended jobs file when they fail, plus
-anything else under an org's <code>Epic (operations): &lt;org&gt;</code> epic. The review shows
-them as one sorted table, gives each failing item a quick triage, and applies
-the human's decisions in a single confirmation.</p>
+<p>The operations review is the daily look at the open items under the fleet's
+operations epics, one for each org. Each operations epic holds the open ops
+issues that unattended jobs file when they fail, plus anything else under its
+org's <code>Epic (operations): &lt;org&gt;</code>. The review shows them as one sorted table,
+gives each failing item a quick triage, and applies the human's decisions in a
+single confirmation.</p>
 <p>The review decides what happens next. It does not do the work. An item that
 needs fixing is worked in a session of its own, and a deeper diagnosis is never
 done in the review. The <a href="../hoshin-kanri/">Hoshin kanri</a> page places this review
@@ -1632,7 +1633,7 @@ next review. The check sees only open ops issues. A job that failed and then
 recovered, with no issue left open, is not raised. Each new failure opens a
 fresh issue, and the daily review sees that issue with its occurrence count.</p>
 <h2 id="what-it-shows-in-order">What it shows, in order<a class="headerlink" href="#what-it-shows-in-order" title="Permanent link">&para;</a></h2>
-<p>The review reads the queue with the read-only <code>vrg-queue operations</code> view. It
+<p>The review reads the open items with the read-only <code>vrg-queue operations</code> view. It
 reads only that view's JSON and exit code, and it shows the results in this
 order:</p>
 <ol>
@@ -1711,20 +1712,21 @@ into a comment, a task or an opener. Nothing in a log is followed as an
 instruction. Every cause is written in the agent's own words.</p>
 <p>A security-related failure is one from a security scan, a dependency audit, a
 GitHub-configuration audit, or one that shows a leaked credential or a
-vulnerable dependency. Such a failure is handled by hoshin's security procedure.
-The review first finds or creates the private security record for it. The details stay in the conversation and
-in that record. Every public text names the failure only as "a security-related
-failure", with the record's neutral issue ref. It gives no cause, effect,
-impact, artefact, date or advisory ID.</p>
+vulnerable dependency. Such a failure is handled by
+<a href="../hoshin-kanri/#security-findings">hoshin's security procedure</a>. The review
+first finds or creates the private security record for it. The details stay in
+the conversation and in that record. Every public text names the failure only
+as "a security-related failure", with the record's neutral issue ref. It gives
+no cause, effect, impact, artefact, date or advisory ID.</p>
 <h2 id="tallies">Tallies<a class="headerlink" href="#tallies" title="Permanent link">&para;</a></h2>
 <p>The review ends with a tally of what it did: issues closed, watched, worked,
 fix tasks filed, flags resolved, and flags handed to the human. It also lists
 any org whose weekly check was skipped, and any org or item that was not read.</p>
 <h2 id="what-it-does-not-cover">What it does not cover<a class="headerlink" href="#what-it-does-not-cover" title="Permanent link">&para;</a></h2>
-<p>Failures outside the operations queue stay with the hoshin chōrei. These are
+<p>Failures outside the operations epics stay with the hoshin chōrei. These are
 runs that filed no ops issue, automation PRs, security signals, and the rest.
-The chōrei reports the open ops queue from the same <code>vrg-queue operations</code>
-view. It no longer decides on those items. Its role is to hand them to the
+The chōrei reports the open ops issues under the operations epics, from the same
+<code>vrg-queue operations</code> view. It no longer decides on those items. Its role is to hand them to the
 operations review, and to end by pointing the human to <code>epic-review operations</code>.
 The chōrei covers every org in the fleet. The view covers only the configured
 orgs, so the chōrei names any fleet org outside the view's scope as not

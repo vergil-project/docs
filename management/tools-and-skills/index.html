@@ -971,10 +971,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#intake-planning-deferred" class="md-nav__link">
+  <a href="#queues-and-standing-epic-views" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Intake, planning &amp; deferred
+        Queues and standing-epic views
       
     </span>
   </a>
@@ -1498,10 +1498,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#intake-planning-deferred" class="md-nav__link">
+  <a href="#queues-and-standing-epic-views" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Intake, planning &amp; deferred
+        Queues and standing-epic views
       
     </span>
   </a>
@@ -1689,7 +1689,10 @@ hands off, and a human takes it across the line.</p>
   org's hoshin epic in <code>&lt;org&gt;/.github</code>, for <code>/vergil:hoshin</code>'s logbook tasks)</p>
 </li>
 </ul>
-<h3 id="intake-planning-deferred">Intake, planning &amp; deferred<a class="headerlink" href="#intake-planning-deferred" title="Permanent link">&para;</a></h3>
+<h3 id="queues-and-standing-epic-views">Queues and standing-epic views<a class="headerlink" href="#queues-and-standing-epic-views" title="Permanent link">&para;</a></h3>
+<p>Intake, planning and deferred are the three queues; <code>vrg-queue adhoc</code>,
+<code>vrg-queue hoshin</code> and <code>vrg-queue operations</code> are read-only views of the work
+under the other standing epics, shown only when named.</p>
 <ul>
 <li><code>vrg-intake-create</code> (capture an intake item, linked under its home's intake
   epic as it is created — no category to choose)</li>
@@ -1954,8 +1957,8 @@ reports the rest as metadata.</p>
   the daily review and any boundary reviews; <code>end</code> or <code>end &lt;level&gt;</code> is
   optional. The daily review also shows two trust checks, in the terminal
   only: the outsider report (<code>vrg-epic-audit --untrusted</code>) and the result of
-  the nightly trusted-authors check. It reports the open operations queue, from
-  the <code>vrg-queue operations</code> view, and ends by pointing to
+  the nightly trusted-authors check. It reports the open ops issues under the
+  operations epics, from the <code>vrg-queue operations</code> view, and ends by pointing to
   <code>epic-review operations</code>, which triages it. Each run files the follow-ups the human decides on and hands off
   one docs PR of dated entries, after a security screen and the human's
   approval of the full text. Its <code>Logbook:</code> task lives under the org's

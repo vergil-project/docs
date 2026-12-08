@@ -1020,6 +1020,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#security-findings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security findings
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#references" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1458,6 +1469,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#security-findings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security findings
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#references" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1578,7 +1600,7 @@ System.</p>
 <li><strong>Nichijō kanri (daily)</strong> runs on every invocation. <code>start</code> is the 朝礼
   chōrei: what ran unattended since the last review, what failed and why, and
   what needs action today. It reads what failed and why from each org's
-  operations queue (the ops issues under <code>Epic (operations): &lt;org&gt;</code>; see
+  operations epic (its ops issues, under <code>Epic (operations): &lt;org&gt;</code>; see
   <a href="../epics-and-tasks/#standing-epics">Standing epics</a>), with the Actions run
   history as the backstop for runs that never reported. The daily decision on
   each queued item is described in the <a href="../operations-review/">Operations review</a>.
@@ -1647,6 +1669,38 @@ so the method is adopted in spirit where not to the letter:</p>
 <li><strong>Kaizen improves the reviews themselves.</strong> Each entry's kaizen notes feed
   back into the skill, so the first, deliberately thin checklists grow through
   use.</li>
+</ul>
+<h2 id="security-findings">Security findings<a class="headerlink" href="#security-findings" title="Permanent link">&para;</a></h2>
+<p>A review can turn up a security finding, from a security scan, a dependency
+audit, the GitHub-configuration audit, or a leaked credential or vulnerable
+dependency. Hoshin handles such a finding as follows:</p>
+<ul>
+<li><strong>The logbook is public.</strong> Nothing a security record keeps private may appear
+  in it, or in any other public text a review creates, follow-up issues
+  included.</li>
+<li><strong>Each finding gets a security record.</strong> The details go in the private
+  advisory. Its issue has a neutral title and body. An entry refers to the
+  finding only by that issue's public ref, in abstract terms.</li>
+<li><strong>Alerts and advisories appear only as public refs.</strong> An entry carries no alert
+  or advisory IDs and no per-repo alert counts or severities. At most, it gives
+  a single fleet-wide count.</li>
+<li><strong>A security-related failure is named only as that.</strong> A failed run whose cause
+  is a security finding is named as "a security-related failure", with the
+  neutral ref of its security record. If no record exists yet, the review
+  creates one first. No cause, effect, impact, affected artefact or start date
+  is given.</li>
+<li><strong>No raw tool output.</strong> No raw security-tool output is pasted into an entry,
+  summarised or not.</li>
+<li><strong>Kaizen notes stay general.</strong> They say nothing about the kind of finding a
+  record holds or which tool found it.</li>
+<li><strong>Every text is screened.</strong> Before anything is committed, the run screens the
+  text of every file it wrote, and the title and body of every follow-up, for
+  advisory IDs and CVE IDs, alert numbers and URLs it read, a repo name beside
+  an alert or severity word and a number, unresolvable issue references, and
+  pasted tool output. Any hit stops the run. It is fixed by rewording, never
+  waived, and the human reads the final text before approving it.</li>
+<li><strong>Details stay private.</strong> The details of a finding stay in the review
+  conversation and in the private record.</li>
 </ul>
 <h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
 <ul>
