@@ -1732,6 +1732,13 @@ ordinary PR.</p>
 <p>The non-matrixed checks (the security scanners, the version-bump gate, the
 docs build) keep their fixed, version-free names, and they are required too —
 there are no report-only PR gates.</p>
+<p>The docs build job also runs the docs navigation check on the built site. It
+is enforcing in vergil-project, logical-minds-foundry and mnemosys-project.
+The same check gates the docs deploy (<code>cd-docs.yml</code>) before anything is
+published. See vergil-actions'
+<a href="https://vergil-project.github.io/vergil-actions/latest/workflows/ci-docs/">ci-docs</a>
+workflow and the
+<a href="../../management/navigation-standard/#how-it-is-judged">navigation standard</a>.</p>
 <h2 id="ciprimary-version-for-single-container-jobs"><code>[ci].primary-version</code> for single-container jobs<a class="headerlink" href="#ciprimary-version-for-single-container-jobs" title="Permanent link">&para;</a></h2>
 <p>Some jobs are not matrixed — they run once in a single container (for example
 the security scan, the version-bump gate, and the docs build). These run on
@@ -1775,7 +1782,7 @@ guide and the
 carries an <code>ops.yml</code> workflow that calls the <code>vergil-actions</code> reusable
 workflow <code>ops-github-config.yml</code> on a nightly schedule. A repo whose <code>ops.yml</code>
 is missing or has no schedule is treated as non-compliant. The nightly run has
-three jobs in every repo, and a fourth in the org's own <code>.github</code> repository:</p>
+three jobs in every repo, and more in the org's own <code>.github</code> repository:</p>
 <ul>
 <li><strong>Config sync.</strong> The <code>github-config</code> job runs
   <code>vrg-github-repo-config update</code> from <code>develop</code>, as the org automation App,
@@ -1807,6 +1814,15 @@ three jobs in every repo, and a fourth in the org's own <code>.github</code> rep
   configuration. One run covers the whole org, so every other repo skips the
   job. See vergil-actions'
   <a href="https://vergil-project.github.io/vergil-actions/latest/workflows/ops-github-config/#trusted-authors-check">trusted-authors-check</a>.</li>
+<li><strong>Docs coverage</strong> (<code>.github</code> only). The daily <code>docs-coverage</code> job
+  (<code>ops-docs-coverage.yml</code>) runs <code>vrg-docs-nav-check --coverage &lt;org&gt;</code>. It
+  reports the org's non-archived repositories the docs lists do not name,
+  and repositories with <code>docs/site/mkdocs.yml</code> on <code>develop</code> that the lists do
+  not mark as docs sites. It fails on any finding and reports to the org's
+  operations queue. A vergil-project caller passes <code>secrets: inherit</code>, because
+  the job reads the automation App's keys. See vergil-actions'
+  <a href="https://vergil-project.github.io/vergil-actions/latest/workflows/ops-docs-coverage/">ops-docs-coverage</a>
+  workflow.</li>
 </ul>
 <p>The nightly <code>ops.yml</code> in <code>vergil-containers</code> also runs the <strong>language
 lifecycle job</strong>, which keeps the version window current. For Python, Go,

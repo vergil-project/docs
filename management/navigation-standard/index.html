@@ -1487,6 +1487,17 @@ build, and in pull-request CI. It crawls the built site from its home page,
 follows every link and navigation entry, and fails on any built page the crawl
 never reaches. A site the check cannot judge, because its build fails or a
 page cannot be read, is a failure, never a pass.</p>
+<p>The docs deploy runs the same check before it publishes anything. The check
+is enforcing in vergil-project, logical-minds-foundry and mnemosys-project:
+there a finding fails the docs stage, the pull-request docs job and the docs
+deploy. In mq-rest-admin-project and any org not listed, it is report-only.
+If an enforcing check wrongly blocks an org, a patch release of vergil-tooling
+sets that org's <code>enforcing</code> back to <code>False</code> in its docs lists, and consumers
+pick it up when they update their pinned release. See the
+<a href="https://vergil-project.github.io/vergil-tooling/latest/reference/cli-tools-overview/#vrg-docs-nav-check"><code>vrg-docs-nav-check</code> reference</a>.</p>
+<p>A daily <code>docs-coverage</code> job checks each org's docs-site lists. It reports the
+org's non-archived repositories the lists do not name, and repositories with
+<code>docs/site/mkdocs.yml</code> on <code>develop</code> that the lists do not mark as docs sites.</p>
 <p>Rule 6 holds by construction, because the Repositories page is generated from
 the org's lists rather than written by hand.</p>
 <p>Rules 3 and 4 are reviewed, not checked. Whether a section's index lists its
