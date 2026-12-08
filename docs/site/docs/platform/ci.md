@@ -116,6 +116,14 @@ The non-matrixed checks (the security scanners, the version-bump gate, the
 docs build) keep their fixed, version-free names, and they are required too —
 there are no report-only PR gates.
 
+The docs build job also runs the docs navigation check on the built site. It
+is enforcing in vergil-project, logical-minds-foundry and mnemosys-project.
+The same check gates the docs deploy (`cd-docs.yml`) before anything is
+published. See vergil-actions'
+[ci-docs](https://vergil-project.github.io/vergil-actions/latest/workflows/ci-docs/)
+workflow and the
+[navigation standard](../management/navigation-standard.md#how-it-is-judged).
+
 ## `[ci].primary-version` for single-container jobs
 
 Some jobs are not matrixed — they run once in a single container (for example
@@ -164,7 +172,7 @@ Checking this model across the fleet is itself automated. Every managed repo
 carries an `ops.yml` workflow that calls the `vergil-actions` reusable
 workflow `ops-github-config.yml` on a nightly schedule. A repo whose `ops.yml`
 is missing or has no schedule is treated as non-compliant. The nightly run has
-three jobs in every repo, and a fourth in the org's own `.github` repository:
+three jobs in every repo, and more in the org's own `.github` repository:
 
 - **Config sync.** The `github-config` job runs
   `vrg-github-repo-config update` from `develop`, as the org automation App,
@@ -196,6 +204,15 @@ three jobs in every repo, and a fourth in the org's own `.github` repository:
   configuration. One run covers the whole org, so every other repo skips the
   job. See vergil-actions'
   [trusted-authors-check](https://vergil-project.github.io/vergil-actions/latest/workflows/ops-github-config/#trusted-authors-check).
+- **Docs coverage** (`.github` only). The daily `docs-coverage` job
+  (`ops-docs-coverage.yml`) runs `vrg-docs-nav-check --coverage <org>`. It
+  reports the org's non-archived repositories the docs lists do not name,
+  and repositories with `docs/site/mkdocs.yml` on `develop` that the lists do
+  not mark as docs sites. It fails on any finding and reports to the org's
+  operations queue. A vergil-project caller passes `secrets: inherit`, because
+  the job reads the automation App's keys. See vergil-actions'
+  [ops-docs-coverage](https://vergil-project.github.io/vergil-actions/latest/workflows/ops-docs-coverage/)
+  workflow.
 
 The nightly `ops.yml` in `vergil-containers` also runs the **language
 lifecycle job**, which keeps the version window current. For Python, Go,

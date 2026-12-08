@@ -52,6 +52,19 @@ follows every link and navigation entry, and fails on any built page the crawl
 never reaches. A site the check cannot judge, because its build fails or a
 page cannot be read, is a failure, never a pass.
 
+The docs deploy runs the same check before it publishes anything. The check
+is enforcing in vergil-project, logical-minds-foundry and mnemosys-project:
+there a finding fails the docs stage, the pull-request docs job and the docs
+deploy. In mq-rest-admin-project and any org not listed, it is report-only.
+If an enforcing check wrongly blocks an org, a patch release of vergil-tooling
+sets that org's `enforcing` back to `False` in its docs lists, and consumers
+pick it up when they update their pinned release. See the
+[`vrg-docs-nav-check` reference](https://vergil-project.github.io/vergil-tooling/latest/reference/cli-tools-overview/#vrg-docs-nav-check).
+
+A daily `docs-coverage` job checks each org's docs-site lists. It reports the
+org's non-archived repositories the lists do not name, and repositories with
+`docs/site/mkdocs.yml` on `develop` that the lists do not mark as docs sites.
+
 Rule 6 holds by construction, because the Repositories page is generated from
 the org's lists rather than written by hand.
 
