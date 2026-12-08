@@ -136,6 +136,39 @@ so the method is adopted in spirit where not to the letter:
   back into the skill, so the first, deliberately thin checklists grow through
   use.
 
+## Security findings
+
+A review can turn up a security finding, from a security scan, a dependency
+audit, the GitHub-configuration audit, or a leaked credential or vulnerable
+dependency. Hoshin handles such a finding as follows:
+
+- **The logbook is public.** Nothing a security record keeps private may appear
+  in it, or in any other public text a review creates, follow-up issues
+  included.
+- **Each finding gets a security record.** The details go in the private
+  advisory. Its issue has a neutral title and body. An entry refers to the
+  finding only by that issue's public ref, in abstract terms.
+- **Alerts and advisories appear only as public refs.** An entry carries no alert
+  or advisory IDs and no per-repo alert counts or severities. At most, it gives
+  a single fleet-wide count.
+- **A security-related failure is named only as that.** A failed run whose cause
+  is a security finding is named as "a security-related failure", with the
+  neutral ref of its security record. If no record exists yet, the review
+  creates one first. No cause, effect, impact, affected artefact or start date
+  is given.
+- **No raw tool output.** No raw security-tool output is pasted into an entry,
+  summarised or not.
+- **Kaizen notes stay general.** They say nothing about the kind of finding a
+  record holds or which tool found it.
+- **Every text is screened.** Before anything is committed, the run screens the
+  text of every file it wrote, and the title and body of every follow-up, for
+  advisory IDs and CVE IDs, alert numbers and URLs it read, a repo name beside
+  an alert or severity word and a number, unresolvable issue references, and
+  pasted tool output. Any hit stops the run. It is fixed by rewording, never
+  waived, and the human reads the final text before approving it.
+- **Details stay private.** The details of a finding stay in the review
+  conversation and in the private record.
+
 ## References
 
 - Akao, Y. (ed.), *Hoshin Kanri: Policy Deployment for Successful TQM*,
