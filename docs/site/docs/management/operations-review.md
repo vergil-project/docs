@@ -1,10 +1,11 @@
 # Operations review
 
-The operations review is the daily look at the fleet's operations queue. The
-queue holds the open ops issues that unattended jobs file when they fail, plus
-anything else under an org's `Epic (operations): <org>` epic. The review shows
-them as one sorted table, gives each failing item a quick triage, and applies
-the human's decisions in a single confirmation.
+The operations review is the daily look at the open items under the fleet's
+operations epics, one for each org. Each operations epic holds the open ops
+issues that unattended jobs file when they fail, plus anything else under its
+org's `Epic (operations): <org>`. The review shows them as one sorted table,
+gives each failing item a quick triage, and applies the human's decisions in a
+single confirmation.
 
 The review decides what happens next. It does not do the work. An item that
 needs fixing is worked in a session of its own, and a deeper diagnosis is never
@@ -41,7 +42,7 @@ fresh issue, and the daily review sees that issue with its occurrence count.
 
 ## What it shows, in order
 
-The review reads the queue with the read-only `vrg-queue operations` view. It
+The review reads the open items with the read-only `vrg-queue operations` view. It
 reads only that view's JSON and exit code, and it shows the results in this
 order:
 
@@ -145,10 +146,10 @@ any org whose weekly check was skipped, and any org or item that was not read.
 
 ## What it does not cover
 
-Failures outside the operations queue stay with the hoshin chōrei. These are
+Failures outside the operations epics stay with the hoshin chōrei. These are
 runs that filed no ops issue, automation PRs, security signals, and the rest.
-The chōrei reports the open ops queue from the same `vrg-queue operations`
-view. It no longer decides on those items. Its role is to hand them to the
+The chōrei reports the open ops issues under the operations epics, from the same
+`vrg-queue operations` view. It no longer decides on those items. Its role is to hand them to the
 operations review, and to end by pointing the human to `epic-review operations`.
 The chōrei covers every org in the fleet. The view covers only the configured
 orgs, so the chōrei names any fleet org outside the view's scope as not
