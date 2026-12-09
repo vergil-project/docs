@@ -14,6 +14,11 @@ docs = true
 [dependencies]
 vergil = "v2.1"
 
+# Temporary: dev container images; revert per vergil-project/.github#2098.
+[container]
+prefix = "dev"
+env-prefixes = []
+
 # Generated reporting pages — refreshed from GitHub issue/epic data by the
 # roadmap-refresh workflow; exempt from markdownlint (machine-formatted).
 [markdownlint]
