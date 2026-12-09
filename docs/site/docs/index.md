@@ -50,6 +50,8 @@ a raw idea to a merged, closed change, across every repository and org.
 **[Platform](platform/index.md)** describes what every Vergil repository builds,
 tests and ships on.
 
+- [Architecture](platform/architecture.md): the picture of the fleet, from the
+  engineer's host through the VM sandbox to the forge and CI.
 - [Supported languages](platform/languages.md): Python, Go, Rust, C++ and
   **TypeScript**, each containerized and multi-version.
 - [Continuous integration](platform/ci.md): the workflows that validate, build,
