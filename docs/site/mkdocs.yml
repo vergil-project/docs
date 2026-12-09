@@ -74,6 +74,7 @@ nav:
       - Activity: activity/index.md
   - Platform:
       - platform/index.md
+      - Architecture: platform/architecture.md
       - Supported languages: platform/languages.md
       - Continuous integration: platform/ci.md
       - Package repository: platform/packages.md
