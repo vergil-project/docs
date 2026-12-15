@@ -46,8 +46,9 @@ pages.
 ## The forge
 
 Work leaves the VM through `vrg-git` and `vrg-gh`. Today the forge is
-**GitHub**. **Forgejo** is planned as a local forge, and it is drawn dashed
-because it is not in use yet.
+**GitHub**. A local **Forgejo** forge also runs on the owner's Mac, in the
+dedicated `services` VM, and is used for trials. The fleet has not moved
+onto it: the move is still being planned, so it is drawn dashed.
 
 GitHub runs **VERGIL-Actions**, the shared CI. On each pull request it runs
 the same container images that the VM uses, across the full matrix of
