@@ -1511,8 +1511,9 @@ and the
 pages.</p>
 <h2 id="the-forge">The forge<a class="headerlink" href="#the-forge" title="Permanent link">&para;</a></h2>
 <p>Work leaves the VM through <code>vrg-git</code> and <code>vrg-gh</code>. Today the forge is
-<strong>GitHub</strong>. <strong>Forgejo</strong> is planned as a local forge, and it is drawn dashed
-because it is not in use yet.</p>
+<strong>GitHub</strong>. A local <strong>Forgejo</strong> forge also runs on the owner's Mac, in the
+dedicated <code>services</code> VM, and is used for trials. The fleet has not moved
+onto it: the move is still being planned, so it is drawn dashed.</p>
 <p>GitHub runs <strong>VERGIL-Actions</strong>, the shared CI. On each pull request it runs
 the same container images that the VM uses, across the full matrix of
 languages and versions. A check that passes locally in a container therefore
