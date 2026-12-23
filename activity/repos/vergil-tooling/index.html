@@ -1561,17 +1561,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#2026-11-22" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2026-11-22
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -1590,11 +1579,32 @@
 
 
 <h1 id="activity-log-vergil-tooling">Activity log: vergil-tooling<a class="headerlink" href="#activity-log-vergil-tooling" title="Permanent link">&para;</a></h1>
-<p><em>508 issue(s) closed in the last 30 days. Generated; do not edit.</em></p>
+<p><em>489 issue(s) closed in the last 30 days. Generated; do not edit.</em></p>
 <h2 id="2026-12-22">2026-12-22<a class="headerlink" href="#2026-12-22" title="Permanent link">&para;</a></h2>
 <ul>
+<li><a href="https://github.com/vergil-project/vergil-tooling/issues/5931">vergil-project/vergil-tooling#5931</a> Refuse GitHub-bound tools in a forge clone with one shared check</li>
+<li><a href="https://github.com/vergil-project/vergil-tooling/issues/5934">vergil-project/vergil-tooling#5934</a> Fetch design sources from the forge for a forge-hosted epic home</li>
+<li><a href="https://github.com/vergil-project/vergil-tooling/issues/5940">vergil-project/vergil-tooling#5940</a> List the live checks for the Gitea-lineage forge assumptions</li>
 <li><a href="https://github.com/vergil-project/vergil-tooling/issues/5948">vergil-project/vergil-tooling#5948</a> feat(epics): add a forge path for vrg-epic-audit --epic and the epic-parent lookup</li>
+<li><a href="https://github.com/vergil-project/vergil-tooling/issues/5949">vergil-project/vergil-tooling#5949</a> fix(security): make vrg-security-record create/sync and vrg-release-group refuse in a forge clone</li>
 <li><a href="https://github.com/vergil-project/vergil-tooling/issues/5950">vergil-project/vergil-tooling#5950</a> feat(forge-pr): add get_pull, vrg-forge-pr status and await, and the forge branch-to-PR lookup</li>
+<li><a href="https://github.com/vergil-project/vergil-tooling/issues/5951">vergil-project/vergil-tooling#5951</a> feat(pr-workflow): add the forge branch of report-ready, batch-start, submit, finalize and await</li>
+<li><a href="https://github.com/vergil-project/vergil-tooling/issues/5959">vergil-project/vergil-tooling#5959</a> fix(docs): scope the GitHub token for vrg-docs-stage on a forge-hosted repo</li>
+<li><a href="https://github.com/vergil-project/vergil-tooling/issues/5966">vergil-project/vergil-tooling#5966</a> fix(issue-body): handle forge write errors in the write_body and post_comment callers</li>
+<li><a href="https://github.com/vergil-project/vergil-tooling/issues/5972">vergil-project/vergil-tooling#5972</a> refactor(forge): keep one forge-aware origin parser for in_flight and worktrees</li>
+<li><a href="https://github.com/vergil-project/vergil-tooling/issues/5975">vergil-project/vergil-tooling#5975</a> fix(github): route the remaining direct gh callers through the forge clone refusal</li>
+<li><a href="https://github.com/vergil-project/vergil-tooling/issues/5976">vergil-project/vergil-tooling#5976</a> feat(design-sources): give the other design-source callers a forge path</li>
+<li><a href="https://github.com/vergil-project/vergil-tooling/issues/5977">vergil-project/vergil-tooling#5977</a> feat(submit-pr): add a forge push mode for pr-repair</li>
+<li><a href="https://github.com/vergil-project/vergil-tooling/issues/5979">vergil-project/vergil-tooling#5979</a> refactor(forge): break the import cycle between forge_access and github</li>
+<li><a href="https://github.com/vergil-project/vergil-tooling/issues/5983">vergil-project/vergil-tooling#5983</a> test(reword): check and test vrg-reword's push to an open forge PR</li>
+<li><a href="https://github.com/vergil-project/vergil-tooling/issues/5984">vergil-project/vergil-tooling#5984</a> refactor(pr-flow): keep one helper that fetches develop for the gates</li>
+<li><a href="https://github.com/vergil-project/vergil-tooling/issues/5988">vergil-project/vergil-tooling#5988</a> fix(release-lock): decide the release lock's side and take the ref-store origin from that decision</li>
+<li><a href="https://github.com/vergil-project/vergil-tooling/issues/5989">vergil-project/vergil-tooling#5989</a> feat(design-approval): add a forge path for vrg-design-approval and its approval reads</li>
+<li><a href="https://github.com/vergil-project/vergil-tooling/issues/5996">vergil-project/vergil-tooling#5996</a> fix(reword): refuse a GitHub branch with an untrusted or fork PR, as submit does</li>
+<li><a href="https://github.com/vergil-project/vergil-tooling/issues/5997">vergil-project/vergil-tooling#5997</a> fix(reword): point the not-pushed hint at a push that works for an open PR</li>
+<li><a href="https://github.com/vergil-project/vergil-tooling/issues/5998">vergil-project/vergil-tooling#5998</a> fix(reword): make the push to an open PR run the checks submit's push mode runs</li>
+<li><a href="https://github.com/vergil-project/vergil-tooling/issues/6001">vergil-project/vergil-tooling#6001</a> fix(git): refuse a GitHub push or report-ready on a branch with an open untrusted or fork PR</li>
+<li><a href="https://github.com/vergil-project/vergil-tooling/issues/6003">vergil-project/vergil-tooling#6003</a> fix(reword): refuse a detached HEAD, as submit's push mode does</li>
 </ul>
 <h2 id="2026-12-21">2026-12-21<a class="headerlink" href="#2026-12-21" title="Permanent link">&para;</a></h2>
 <ul>
@@ -2127,49 +2137,6 @@
 <li><a href="https://github.com/vergil-project/vergil-tooling/issues/5070">vergil-project/vergil-tooling#5070</a> Docs and comment touch-ups: vrg-validate --markdown exit code, PendingChange.type_label, bump() check-order comment</li>
 <li><a href="https://github.com/vergil-project/vergil-tooling/issues/5085">vergil-project/vergil-tooling#5085</a> vrg-checkpoint: init, status, tick and reset</li>
 <li><a href="https://github.com/vergil-project/vergil-tooling/issues/5086">vergil-project/vergil-tooling#5086</a> vrg-checkpoint: reconcile</li>
-</ul>
-<h2 id="2026-11-22">2026-11-22<a class="headerlink" href="#2026-11-22" title="Permanent link">&para;</a></h2>
-<ul>
-<li><a href="https://github.com/vergil-project/vergil-tooling/issues/4590">vergil-project/vergil-tooling#4590</a> vrg-release: rename the anachronistic consumer-refresh stage and its warning</li>
-<li><a href="https://github.com/vergil-project/vergil-tooling/issues/4636">vergil-project/vergil-tooling#4636</a> Add a checked listing of the org's private and queue homes</li>
-<li><a href="https://github.com/vergil-project/vergil-tooling/issues/4837">vergil-project/vergil-tooling#4837</a> Documentation review: resumable releases and release records</li>
-<li><a href="https://github.com/vergil-project/vergil-tooling/issues/4851">vergil-project/vergil-tooling#4851</a> vrg-release delivers failed CD publish jobs on resume</li>
-<li><a href="https://github.com/vergil-project/vergil-tooling/issues/4852">vergil-project/vergil-tooling#4852</a> vrg-release resumes the package-index wait and the dependency update</li>
-<li><a href="https://github.com/vergil-project/vergil-tooling/issues/4853">vergil-project/vergil-tooling#4853</a> Decouple promote and install from packaging, and rename consumer-refresh to install</li>
-<li><a href="https://github.com/vergil-project/vergil-tooling/issues/4854">vergil-project/vergil-tooling#4854</a> Remove vrg-release --no-promote and --no-install</li>
-<li><a href="https://github.com/vergil-project/vergil-tooling/issues/4855">vergil-project/vergil-tooling#4855</a> Remove vrg-submit-pr --no-finalize and the --no-install pass-throughs</li>
-<li><a href="https://github.com/vergil-project/vergil-tooling/issues/4856">vergil-project/vergil-tooling#4856</a> vrg-release posts a Released: record on every issue a release closes</li>
-<li><a href="https://github.com/vergil-project/vergil-tooling/issues/4857">vergil-project/vergil-tooling#4857</a> Add vrg-release --supersede</li>
-<li><a href="https://github.com/vergil-project/vergil-tooling/issues/4858">vergil-project/vergil-tooling#4858</a> Add vrg-release-record check and use it in the deployment scaffold</li>
-<li><a href="https://github.com/vergil-project/vergil-tooling/issues/4859">vergil-project/vergil-tooling#4859</a> Move vergil-tooling's install to [publish].install and the release line</li>
-<li><a href="https://github.com/vergil-project/vergil-tooling/issues/4878">vergil-project/vergil-tooling#4878</a> Recover a release whose tracking issue tripped the identity rule</li>
-<li><a href="https://github.com/vergil-project/vergil-tooling/issues/4886">vergil-project/vergil-tooling#4886</a> fix(release): refuse a resume whose release branch is missing</li>
-<li><a href="https://github.com/vergil-project/vergil-tooling/issues/4889">vergil-project/vergil-tooling#4889</a> Let a resume past merge-release finish without the deleted release branch</li>
-<li><a href="https://github.com/vergil-project/vergil-tooling/issues/4899">vergil-project/vergil-tooling#4899</a> Record the release's target version so a resume never drops the bump</li>
-<li><a href="https://github.com/vergil-project/vergil-tooling/issues/4900">vergil-project/vergil-tooling#4900</a> Stop granting actions: read to the security job (remove private-repo support, Task 7)</li>
-<li><a href="https://github.com/vergil-project/vergil-tooling/issues/4901">vergil-project/vergil-tooling#4901</a> Home every epic and queue in the org .github (remove private-repo support, Task 8)</li>
-<li><a href="https://github.com/vergil-project/vergil-tooling/issues/4902">vergil-project/vergil-tooling#4902</a> Remove the epic-audit visibility passes (remove private-repo support, Task 9)</li>
-<li><a href="https://github.com/vergil-project/vergil-tooling/issues/4903">vergil-project/vergil-tooling#4903</a> Remove the token-coverage guard (remove private-repo support, Task 10)</li>
-<li><a href="https://github.com/vergil-project/vergil-tooling/issues/4904">vergil-project/vergil-tooling#4904</a> Remove GHAS inference, retire [project].ghas and stop scaffolding private repos (remove private-repo support, Task 11)</li>
-<li><a href="https://github.com/vergil-project/vergil-tooling/issues/4905">vergil-project/vergil-tooling#4905</a> Remove the routing, linking, proxy and security-records visibility guards (remove private-repo support, Task 12)</li>
-<li><a href="https://github.com/vergil-project/vergil-tooling/issues/4906">vergil-project/vergil-tooling#4906</a> Give every repo the counts-only Dependabot report (remove private-repo support, Task 13)</li>
-<li><a href="https://github.com/vergil-project/vergil-tooling/issues/4907">vergil-project/vergil-tooling#4907</a> Remove the visibility primitives (remove private-repo support, Task 14)</li>
-<li><a href="https://github.com/vergil-project/vergil-tooling/issues/4911">vergil-project/vergil-tooling#4911</a> Trusted authors: roles and the Vergil org list in the configuration</li>
-<li><a href="https://github.com/vergil-project/vergil-tooling/issues/4912">vergil-project/vergil-tooling#4912</a> Trust layer: identities, issue bodies and comments</li>
-<li><a href="https://github.com/vergil-project/vergil-tooling/issues/4913">vergil-project/vergil-tooling#4913</a> Trust layer: events, branch PR lookup and reviews</li>
-<li><a href="https://github.com/vergil-project/vergil-tooling/issues/4915">vergil-project/vergil-tooling#4915</a> vrg-trusted-authors publish, check and render</li>
-<li><a href="https://github.com/vergil-project/vergil-tooling/issues/4917">vergil-project/vergil-tooling#4917</a> Trusted PR lookups in finalize, worktrees and the tracking-issue resolver</li>
-<li><a href="https://github.com/vergil-project/vergil-tooling/issues/4918">vergil-project/vergil-tooling#4918</a> CI evidence: same-repo PR choice and check runs by app</li>
-<li><a href="https://github.com/vergil-project/vergil-tooling/issues/4919">vergil-project/vergil-tooling#4919</a> Queue views and the planning-epic guard read trusted comments only</li>
-<li><a href="https://github.com/vergil-project/vergil-tooling/issues/4920">vergil-project/vergil-tooling#4920</a> Outcome audit and record dedup read trusted comments only</li>
-<li><a href="https://github.com/vergil-project/vergil-tooling/issues/4922">vergil-project/vergil-tooling#4922</a> Parents, blockers and the rollup from trusted content</li>
-<li><a href="https://github.com/vergil-project/vergil-tooling/issues/4924">vergil-project/vergil-tooling#4924</a> Security-record body lines from trusted bodies</li>
-<li><a href="https://github.com/vergil-project/vergil-tooling/issues/4926">vergil-project/vergil-tooling#4926</a> Deps fix task and release-start gate adopt only trusted issues</li>
-<li><a href="https://github.com/vergil-project/vergil-tooling/issues/4927">vergil-project/vergil-tooling#4927</a> PR provenance and review comments through the trust layer</li>
-<li><a href="https://github.com/vergil-project/vergil-tooling/issues/4928">vergil-project/vergil-tooling#4928</a> Never attach, route, size or publish outsider-opened issues</li>
-<li><a href="https://github.com/vergil-project/vergil-tooling/issues/4929">vergil-project/vergil-tooling#4929</a> vrg-issue-read: the trusted read command for skills</li>
-<li><a href="https://github.com/vergil-project/vergil-tooling/issues/4962">vergil-project/vergil-tooling#4962</a> Add the operations standing epic kind</li>
-<li><a href="https://github.com/vergil-project/vergil-tooling/issues/4966">vergil-project/vergil-tooling#4966</a> Queue views stop per item when an item's comments cannot be read</li>
 </ul>
 
 
